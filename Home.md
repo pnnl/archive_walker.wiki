@@ -366,7 +366,7 @@ The amount of data in overlapping windows used to estimate the ambient spectrum.
 The amount of overlap between windows when the ambient spectrum is estimated. A typical selection is one half the window length.
 
 #### Median Filter Width
-The frequency range corresponding to the order of the frequency-domain median filter used while estimating the ambient spectrum. Using the median filter order Nm from the supplied reference, this is _N<sub>m</sub>_-1 multiplied by the frequency interval.
+The frequency range corresponding to the order of the frequency-domain median filter used while estimating the ambient spectrum. Using the median filter order _N<sub>m</sub>_ from the supplied reference, this is _N<sub>m</sub>_-1 multiplied by the frequency interval.
 
 #### Probability of False Detection
 The probability that a detection will occur even though a forced oscillation is not present. The probability can only be reduced at cost to the related probability that an oscillation will be detected when it is present. This probability is expected as a value between zero and one, with typical values close to zero.
