@@ -351,7 +351,7 @@ Parameters are as follows.
 Signals listed for the detector can be processed individually or simultaneously. When operated in multichannel mode, the detector is more sensitive to system-wide events and less sensitive to local events.
 
 #### Analysis Length
-The total amount of data that is to be examined. Typical values range between 600 and 1800 seconds. This is the parameter K in the supplied reference.
+The total amount of data that is to be examined. Typical values range between 600 and 1800 seconds. This is the parameter _K_ in the supplied reference.
 
 #### Window Type
 Different windows applied to the data will provide slightly different detection performance.
@@ -360,7 +360,7 @@ Different windows applied to the data will provide slightly different detection 
 Specifies the distance between evaluated frequencies. This interval should be no larger than the inverse of the analysis length.
 
 #### Window Length
-The amount of data in overlapping windows used to estimate the ambient spectrum. This is the parameter M in the supplied reference.
+The amount of data in overlapping windows used to estimate the ambient spectrum. This is the parameter _M_ in the supplied reference.
 
 #### Window Overlap
 The amount of overlap between windows when the ambient spectrum is estimated. A typical selection is one half the window length.
@@ -397,13 +397,13 @@ Signals listed for the detector can be processed individually or simultaneously.
 The length of overlapping segments used in the spectral coherence calculation. Typical values are in the neighborhood of 60 seconds.
 
 #### Delay
-The amount of delay between the overlapping segments used in the spectral coherence calculation. Typical values are in the neighborhood of 10 seconds. This is the parameter Δn in the supplied reference.
+The amount of delay between the overlapping segments used in the spectral coherence calculation. Typical values are in the neighborhood of 10 seconds. This is the parameter _&Delta;n_ in the supplied reference.
 
 #### Number of Delays
 The number of overlapping segments included in the spectral coherence calculation. The minimum value is two. This is parameter _D_+1 in the supplied reference.
 
 #### Threshold Scale
-This parameter controls detection performance. Lower values will increase sensitivity but will increase false detections. Larger values require stronger evidence to trigger a detection but will decrease false detections. The lowest acceptable value is one, but many false detections will occur for this setting. A typical selection is three. This is parameter c in the supplied reference. 
+This parameter controls detection performance. Lower values will increase sensitivity but will increase false detections. Larger values require stronger evidence to trigger a detection but will decrease false detections. The lowest acceptable value is one, but many false detections will occur for this setting. A typical selection is three. This is parameter _c_ in the supplied reference. 
 
 #### Window Type
 Different windows applied to the data will provide slightly different detection performance.
