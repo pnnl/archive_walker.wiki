@@ -135,7 +135,7 @@ When Hybrid mode is selected, a field will appear as part of a sentence to allow
 
 # Data Quality and Customization Tab
 
-The user specifies which data quality filters should be implemented and how custom signals should be created from the base signals in the data files. Filters and customizations are added by clicking the  dropdown in the upper right corner of the panel. 
+The user specifies which data quality filters should be implemented and how custom signals should be created from the base signals in the data files. Filters and customizations are added by clicking the [[images/Circle_Plus.png]] dropdown in the upper right corner of the panel. 
 
 ## Data Quality Filters
 
@@ -366,7 +366,7 @@ The amount of data in overlapping windows used to estimate the ambient spectrum.
 The amount of overlap between windows when the ambient spectrum is estimated. A typical selection is one half the window length.
 
 #### Median Filter Width
-The frequency range corresponding to the order of the frequency-domain median filter used while estimating the ambient spectrum. Using the median filter order Nm from the supplied reference, this is _Nm_-1 multiplied by the frequency interval.
+The frequency range corresponding to the order of the frequency-domain median filter used while estimating the ambient spectrum. Using the median filter order Nm from the supplied reference, this is _N<sub>m</sub>_-1 multiplied by the frequency interval.
 
 #### Probability of False Detection
 The probability that a detection will occur even though a forced oscillation is not present. The probability can only be reduced at cost to the related probability that an oscillation will be detected when it is present. This probability is expected as a value between zero and one, with typical values close to zero.
@@ -628,7 +628,7 @@ The tables and plots used in the AW GUI are interactive and can be manipulated i
 * After clicking on a plot, it can be copied to the clipboard by pressing _Ctrl+c_ on the keyboard
 * Additional information about a trace in a plot can be obtained by hovering over the trace or holding down the left mouse button while pointing at it
 * Entries in tables can be selected to display additional information in associated plots or tables
-* Sections in the GUI can be collapsed by clicking the ![Collapse Arrow[[images/Collapse_Arrow.png]] symbols
+* Sections in the GUI can be collapsed by clicking the [[images/Collapse_Arrow.png]] symbols
 
 ## Examples
 
