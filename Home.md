@@ -22,10 +22,10 @@ Examples of the GUI’s layout are presented in Figure 1 and Figure 2. The _Proj
 
 The discussion in the [Reviewing Results Section](#reviewing-results) utilizes the preloaded example data and results included in the download of AW. These examples cover each of the detectors. The data is stored in the _ExampleData_ folder and the results are stored in the _Projects_ folder. To access these examples, ensure that the specified results storage location is the _Projects_ folder (see the [Project Panel Section](#project-panel) for instructions). When the GUI is opened for the first time, the results path defaults to this folder.
 
-[[images/Figure_1.png]]
+[[images/ExGUIsettings.png]]
 Figure 1: Example GUI layout with Settings page selected.
 
-[[images/Figure_2.png]] 
+[[images/ExGUIresults.png]] 
 Figure 2: Example GUI layout with Results page selected.
 
 The final step in preparing to use AW is choosing where results should be stored. AW was designed to allow detailed review of detection results while minimizing required disk space. Still, analyses of large archives may require significant storage. The amount of storage required is dependent on factors such as the number of PMUs in the dataset, the sampling rate, and the number of preprocessing steps, but it is on the order of one GB for each day of data. The Projects folder mentioned earlier in this section serves as the storage location for results the first time AW is opened. If this is undesirable, create a new folder where you would like results to be stored. The path to this folder will be entered in the GUI before beginning analysis. 
@@ -34,7 +34,7 @@ The final step in preparing to use AW is choosing where results should be stored
 
 The panel along the left side of the GUI (see the red box in Figure 3) allows the user to set up projects and specify where results should be stored. The path at the top of the panel specifies where results will be stored. Clicking the folder button below the path allows the user to select a different path for results. The first time AW is opened, the _Projects_ folder included in the zip file is selected as the results storage location. This folder contains examples that are described in [Examples Section](#examples).
 
-[[images/Figure_3.png]]
+[[images/ProjectPanel.png]]
 Figure 3: Project panel (left) and Settings page (right).
 
 Results are organized into projects and tasks. A task is comprised of a set of results associated with a specific analysis setup. Tasks are stored within projects for organizational clarity. After a project is added by clicking the “Add Project” button, tasks can be created by right clicking on the project name (see the green box in Figure 3). Right clicking also allows the entire project to be deleted. New tasks are also created when the save button is clicked after the setup of an existing task is altered.
@@ -47,13 +47,13 @@ The panel on the right side of the GUI, indicated by the red box in Figure 1, is
 
 Examples of the three categories of signal selection are illustrated in Figures 4, 5, and 6. In Figure 4, the first step of the analysis setup is to unwrap voltage angles included in the input data. The data is being organized by signal type, rather than PMU, because only voltage angles are of interest. After unwrapping, a filter is applied to the signals before passing them into a multirate step. When the same set of signals is desired for multiple steps, it is convenient to use the _Output Channels by Step_ option in the dropdown, as in Figure 5. In the figure, the inputs to multirate processing can be selected easily by clicking either the _Step 1_ or _Step 2_ checkboxes (note that the signals are identical). After signal processing, the signals are ready to be passed to the ringdown detector. In Figure 6, these signals are selected by displaying outputs from the _Signal Processing_ tab. At each step, the functionality of the _Signal Selection_ tab makes it easier to locate the signals of interest, making it significantly easier to configure AW. Details on the setup process are provided in the following sections.
 
-[[images/Figure_4.png]]
+[[images/SigSelectInput.png]]
 Figure 4: Selecting voltage angle signals to be unwrapped from the input data using the Signal Selection panel.
 
-[[images/Figure_5.png]]
+[[images/SigSelectStep.png]]
 Figure 5: Selecting signals from previous steps for input to the multirate processor using the Signal Selection panel.
 
-[[images/Figure_6.png]]
+[[images/SigSelectTab.png]]
 Figure 6: Selecting signals from the Signal Processing tab for analysis with the ringdown detector using the Signal Selection panel.
 
 # Data Sources Tab
@@ -86,11 +86,11 @@ A custom file type used by the Bonneville Power Administration (BPA).
 #### JSIS CSV
 A generic format for CSV files developed by the Western Electricity Coordinating Council (WECC) Joint Synchronized Information Subcommittee (JSIS). Figure 7 contains the relevant section from the JSIS document “WECC Guideline for Data Format Used in Engineering Analysis Applications of Disturbance and Simulated Data.” The full list of signal types and units compatible with Archive Walker are listed in Table 1.
 
-[[images/Figure_7.png]]
+[[images/JSIScsvDoc.png]]
 Figure 7: Information on the JSIS-CSV format from the JSIS document “WECC Guideline for Data Format Used in Engineering Analysis Applications of Disturbance and Simulated Data.”
 
 Table 1. List of Signal Types and Units Compatible with Archive Walker.
-[[images/Table_1.png]]
+[[images/SigTypeUnit.png]]
 
 ### Mnemonic Field
 
@@ -582,14 +582,14 @@ To help ensure that the most significant forced oscillation results are displaye
 
 Alarms for forced oscillations detected with the periodogram algorithm are based on the duration and signal-to-noise ratio (SNR) of the oscillation, as depicted in Figure 8. Alarm flags are set for forced oscillations with SNR/duration pairs exceeding the threshold in red. The user selects the five parameters in the figure. 
 
-[[images/Figure_8.png]]
+[[images/AlarmPer.png]]
 Figure 8: Alarm configuration diagram for periodogram based forced oscillation detection.
 
 ### Spectral Coherence Based Forced Oscillation Alarming
 
 Alarms for forced oscillations detected with the spectral coherence algorithm are based on the duration and coherence of the oscillation, as depicted in the figure below. Alarm flags are set for forced oscillations with coherence/duration pairs exceeding the threshold in red. The user selects the five parameters in the figure. All Coherence values should range from zero to one.
 
-[[images/Figure_9.png]]
+[[images/AlarmSC.png]]
 Figure 9: Alarm configuration diagram for spectral coherence based forced oscillation detection.
 
 ### Ringdown Alarming
@@ -604,7 +604,7 @@ This section covers all of the tabs under the _Results_ page. Before the appeara
 
 The goal of the storage approach implemented within AW is to allow detailed review of a detector’s behavior while minimizing the amount of storage required. To accomplish objective, results are stored in a hierarchy, which is represented in Figure 10. At the top level, a set of XML files store high-level information about individual events, such as start time, extreme value, and number of channels that the event was detected in. These results require very little disk space, but they contain a very limited amount of information. At the next level of the hierarchy, extrema (maximum and minimum values) of analyzed signals are stored at regular intervals. These intervals are much longer than PMU reporting rates to keep required disk space to a minimum and to allow fast loading into the GUI. Sudden deviations and long trends in signals can be identified and compared with the high-level event information stored in XMLs. At the final level of the hierarchy, information needed to perfectly recreate an analysis is stored at regular intervals. Using this information, detector performance and analyzed signals can be reviewed for specific intervals of time. This hierarchy lends itself to the general approach to reviewing results that was implemented across all detectors. It is described in the following section.
 
-[[images/Figure_10.png]] 
+[[images/ResultsHierarchy.png]] 
 Figure 10: Diagram of the results storage hierarchy.
 
 ## General Approach
@@ -646,7 +646,7 @@ The _ExampleData_ folder was included in the download of AW (see the [Installing
 
 The GUI automatically selects the starting time range as the most recent day with an event, in this case February 3, 2017, and will appear as in Figure 11. The plot in the upper left displays the frequencies (_y_-axis) and time ranges (_x_-axis) of detected oscillations. The start- and end-points of oscillations that triggered an alarm are highlighted with red dots. Results are also presented in tables. The table below the plot lists oscillations by frequency. Clicking on an entry in the table updates the table in the upper right, which displays individual occurrences. Clicking on an occurrence entry highlights the occurrence in the plot (note the thicker blue line in the plot) and lists the signals that were involved in the occurrence in the table in the lower right of the screen.
  
-[[images/Figure_11.png]]
+[[images/ResFOplot.png]]
 Figure 11: GUI display after loading results for the forced oscillation detector.
 
 ### Out-of-Range Detector Example
@@ -661,10 +661,10 @@ The GUI automatically selects the starting time range as the most recent day wit
 
 To obtain detailed information about the second event, begin by zooming in on it, as in Figure 13. Note that the table of events automatically updates to contain only events within the selected time period. Clicking the _Retrieve Detail_ button reruns the analysis and creates additional plots, as displayed in Figure 13. The top plot in the _Detection Details_ section displays all of the analyzed signals. Below it, thumbnails are provided for each of these signals. Clicking on the thumbnail will display three plots: the signal with detection limits, performance of the “duration” stage of the detector, and performance of the “out-of-range” stage of the detector (see the [Out-of-Range Detector Section](#out-of-range-detector)). 
 
-[[images/Figure_12.png]]
+[[images/ResOORoverview.png]]
 Figure 12: GUI display after loading overview results for the out-of-range detector.
 
-[[images/Figure_13.png]]
+[[images/ResOORdetail.png]]
 Figure 13: GUI display after retrieving detailed information about an out-of-range event.
 
 ### Ringdown Detector Example
@@ -679,10 +679,10 @@ The GUI automatically selects the starting time range as the most recent day wit
 
 To obtain detailed information about the second event, begin by zooming in on it, as in Figure 15. Note that the table of events automatically updates to contain only events within the selected time period. Clicking the _Retrieve Detail_ button reruns the analysis and creates additional plots, as displayed in Figure 15. The top plot in the _Detection Details_ section displays all of the analyzed signals. Below it, thumbnails are provided for each of these signals. Clicking on the thumbnail will display a plot of the signal and a plot of the detector’s operation (see the [Ringdown Detector Section](#ringdown-detector)). 
 
-[[images/Figure_14.png]]
+[[images/ResRingOverview.png]]
 Figure 14: GUI display after loading overview results for the ringdown detector.
 
-[[images/Figure_15.png]]
+[[images/ResRingDetail.png]]
 Figure 15: GUI display after retrieving detailed information about a ringdown.
 
 ### Wind Ramp Detector Example
@@ -695,7 +695,7 @@ The _ExampleData_ folder was included in the download of AW (see the [Installing
 
 The GUI automatically selects the starting time range as the most recent day with an event, in this case February 3, 2017. The table lists events active during the selected time range. In this case, two events were detected. Click the Overview button to load the extrema for the analyzed signals. Once done, the GUI will appear as in Figure 16, with the overview plot below the table. In the overview plot, the event selected in the table is highlighted. To select a different event, simply click it in the table.
 
-[[images/Figure_16.png]]
+[[images/ResWind.png]]
 Figure 16: GUI display after loading overview results for the wind ramp detector
 
 ### Voltage Stability Detector Example
@@ -710,10 +710,10 @@ The GUI automatically selects the starting time range as the most recent day wit
 
 To obtain detailed information about the decaying stability, zoom from approximately 00:04:00 to 00:15:59 and set the _Prediction Delay_ field to 30 seconds. Next, click the _Retrieve Detail_ button to rerun the analysis and generate additional plots, as displayed in Figure 18. The plots under the _Validation_ banner include the measured bus voltage and an estimate of the voltage based on the Thevenin equivalent. Good agreement between these values is one indicator that the Thevenin equivalent is a good approximation. Clicking on the thumbnails allows the results from different Thevenin equivalent estimation methods to be reviewed. 
 
-[[images/Figure_17.png]]
+[[images/ResVSoverview.png]]
 Figure 17: GUI display after loading overview results for the voltage stability detector.
 
-[[images/Figure_18.png]]
+[[images/ResVSdetail.png]]
 Figure 18: GUI display after retrieving detailed information about the decaying voltage stability.
 
 ### Mode Meter Example
@@ -730,7 +730,7 @@ As discussed in the [Mode Meter Section](#mode-meter), the mode meter tool is us
 
 The _Projects_ folder was included in the download of AW (See the [Installing and Launching Archive Walker Section](#installing-and-launching-archive-walker)). The folder name Meter1 corresponds to the _Mode Meter Name_ parameter in the setup of the tool. The file _170523.csv_ contains the results for May 23, 2017. These results are displayed in Figure 19. Column A contains timestamps, columns B through H contain measurements to capture system conditions, and columns I and J contain damping ratio and frequency estimates, respectively. The timestamps specify the time that the mode estimates were generated and the system conditions were collected. For the system condition measurements, row 2 lists the signal names, row 3 contains the signal type, and row 4 specifies the units. For the mode estimates, row 2 contains the name of the mode specified in the _Mode of Interest_ field in the tool’s setup, row 3 specifies the signal used to generate the estimate, and row 4 lists the mode meter algorithm. In this example, system frequency measurements are collected alongside estimates of a system mode near 0.22 Hz. 
 
-[[images/Figure_19.png]]
+[[images/MMoutput.png]]
 Figure 19: Example output of the mode meter tool contained in 170523.csv.
 
 # Transferring the Location of Results and Data
@@ -739,10 +739,10 @@ Results and data can be moved for convenience or collaboration between AW users.
 
 Moving results is straightforward, but requires a high-level understanding of AW’s storage structure. For the results storage path, projects, and tasks in the example _Project_ panel of Figure 20, AW automatically generates the subfolders in Figure 21. The results of each task are stored in a folder together. These task folders are stored in the folder for their associated project. To transfer results, simply move the folders at any level in Figure 21. Note that if individual tasks are moved, they must be placed under new folders that match the naming convention _Project_ProjectName_, where _ProjectName_ can be selected by the user. When moving whole project folders, it is best practice to place them in a location occupied only by other AW project folders. After relocating the results, simply select the new results storage location in the GUI’s _Project_ panel (see the [Project Panel Section](#project-panel)). The results can then be viewed from their new location.
  
-[[images/Figure_20.png]]
+[[images/ExProjectPanel.png]]
 Figure 20: Example Project panel.
 
-[[images/Figure_21.png]]
+[[images/ResStorageStruct.png]]
 Figure 21: Structure of results storage corresponding to the projects and tasks in Figure 20.
 
 After AW analyzes a set of data, it still relies on the data to produce a detailed review of results (see the [Results Hierarchy Section](#result-hierarchy)). If the data is moved after a task is saved, the user must specify the new location in the GUI. Each time a task is selected, the GUI determines whether the example file entered on the _Data Source_ tab is available. If it is, it reads the file and populates the _Settings_ page and the _Signal Selection_ panel. If it is not, the GUI requests that the user enter a new example file. When selecting a task after moving the analyzed data, the GUI will make this request. In response, navigate to the _Data Source_ tab under the Settings page. Enter the new path to the example file and click the _Read File_ button. The GUI will update the configuration file for the task and then populate the _Settings_ page and the _Signal Selection_ panel. Once this is done, results can be reviewed as usual.
