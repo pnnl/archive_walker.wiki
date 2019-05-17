@@ -906,7 +906,7 @@ The _Mode Meter_ tab allows for the mode estimates from two mode meters to be di
 
 
 ## openHistorian Preset Writer
-As discussed in the [Database as Source Section](#database-as-source), the openHistorian Preset Writer application produces preset files that AW uses to tell it which signals to retrieve from openHistorian. A screenshot of the application is provided in Figure 30. 
+As discussed in the [Database as Source Section](#database-as-source), the openHistorian Preset Writer application produces preset files that AW uses to tell it which signals to retrieve from openHistorian. To launch the tool, double click the OpenHistorianReader.exe file located within the _openHistorianPresetWriter_ folder, which is included in the zip file alongside the main _ArchiveWalker_ folder. Alternatively, a shortcut can be added to the desktop by right clicking on the exe file. A screenshot of the application is provided in Figure 30. 
 
 To begin, edit the _Server Settings_ fields in the upper left corner of the window. These settings can be retrieved from the openHistorian installation. Once complete, press the _Get Metadata_ button to populate the _Signal Selection_ panel on the right side of the window. Previously created presets are listed in the lower left corner of the window. To add a new one, press the green + button and specify the new preset's name. Add signals to a preset using the _Signal Selection_ panel. If the default units are not correct, they can be updated using the _Select Unit by Signal Type_ section on the left side of the window. Presets are saved together in an xml file. Use the buttons in the lower left corner of the window to load and save this xml. Once saved, the preset xml can be provided to AW.
 
